@@ -1,5 +1,4 @@
 #!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
 
 # Only run when src/client files are staged
 STAGED_CLIENT_FILES=$(git diff --cached --name-only --diff-filter=ACMR | grep "^src/client/" | head -1)

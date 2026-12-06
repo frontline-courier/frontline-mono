@@ -1,0 +1,146 @@
+<section class="fl-page-hero">
+  <div class="fl-container">
+    <nav class="fl-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a routerLink="/home">Home</a></li>
+        <li class="breadcrumb-item"><a routerLink="/track">Track</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Other Courier Tracking</li>
+      </ol>
+    </nav>
+    <div class="fl-page-hero__inner">
+      <div>
+        <span class="fl-eyebrow">Partner courier tracking</span>
+        <h1 class="mt-2">Other courier tracking</h1>
+        <p>
+          Booked with DHL, FedEx, UPS, Blue Dart, DTDC, Aramex, SkyNet or another partner? Enter the
+          courier AWB or reference number to open the correct tracking page. For Frontline bookings,
+          use the main <a routerLink="/track">shipment tracking</a> page.
+        </p>
+      </div>
+      <div class="fl-page-hero__aside">
+        <h3>Connected couriers</h3>
+        <ul>
+          <li>{{ entries.length }} courier services listed</li>
+          <li>AWB or reference number needed</li>
+          <li>Links open the courier's own tracking page</li>
+        </ul>
+        <a routerLink="/track" class="btn btn-light btn-sm mt-3">Track a Frontline shipment</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fl-section fl-section--tight">
+  <div class="fl-container">
+    <div class="other-couriers-toolbar">
+      <div>
+        <span class="fl-kicker">Courier directory</span>
+        <h2 class="mb-1">Find your courier</h2>
+        <p class="text-muted mb-0">
+          Search by courier name, then enter the AWB or reference number from the courier label.
+        </p>
+      </div>
+      <div class="other-couriers-search">
+        <label class="visually-hidden" for="other-courier-search">Search couriers</label>
+        <input
+          id="other-courier-search"
+          class="form-control"
+          type="search"
+          placeholder="Search couriers…"
+          autocomplete="off"
+          [(ngModel)]="search"
+          [ngModelOptions]="{ standalone: true }"
+        />
+        <button
+          *ngIf="search"
+          class="btn btn-outline-secondary"
+          type="button"
+          (click)="clearSearch()"
+        >
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <div class="other-couriers-meta" aria-live="polite">
+      <span *ngIf="!loading">
+        Showing {{ filteredEntries.length }} of {{ entries.length }} courier services
+      </span>
+      <a routerLink="/contact" class="other-couriers-help">Courier not listed? Contact us</a>
+    </div>
+
+    <div class="other-couriers-loading" *ngIf="loading">
+      <div class="spinner-border text-primary me-3" role="status">
+        <span class="visually-hidden">Loading…</span>
+      </div>
+      <span class="text-muted">Loading the courier directory…</span>
+    </div>
+
+    <div class="alert alert-warning" *ngIf="!loading && error" role="status">
+      {{ error }}
+      <button class="btn btn-sm btn-outline-dark ms-2" type="button" (click)="loadCouriers()">
+        Retry
+      </button>
+    </div>
+
+    <div class="other-couriers-empty" *ngIf="!loading && !filteredEntries.length">
+      <h3 class="h5 mb-1">No matching courier</h3>
+      <p class="text-muted mb-0">
+        Try a shorter search term, or <a routerLink="/contact">contact us</a> with your booking
+        details.
+      </p>
+    </div>
+
+    <div class="other-courier-list" *ngIf="!loading && filteredEntries.length">
+      <div class="other-courier-row" *ngFor="let entry of filteredEntries; let i = index">
+        <div class="other-courier-row__info">
+          <h3 class="other-courier-row__name mb-1">{{ entry.name }}</h3>
+          <p class="other-courier-row__description text-muted mb-1" *ngIf="entry.description">
+            {{ entry.description }}
+          </p>
+          <span class="other-courier-row__badge" *ngIf="entry.resolvedByFrontline">
+            Resolved by Frontline
+          </span>
+        </div>
+
+        <form class="other-courier-row__form" *ngIf="entry.requiresAwb" (ngSubmit)="track(entry)">
+          <label class="visually-hidden" [attr.for]="'other-courier-awb-' + i">
+            AWB or reference number for {{ entry.name }}
+          </label>
+          <input
+            class="form-control form-control-sm other-courier-row__input"
+            [id]="'other-courier-awb-' + i"
+            type="text"
+            autocomplete="off"
+            placeholder="AWB / reference number"
+            [(ngModel)]="entry.awb"
+            [ngModelOptions]="{ standalone: true }"
+          />
+          <button
+            class="btn btn-success btn-sm other-courier-row__button"
+            type="submit"
+            [disabled]="!entry.awb.trim()"
+          >
+            Track
+          </button>
+        </form>
+
+        <a
+          *ngIf="entry.kind === 'link'"
+          class="btn btn-outline-primary btn-sm other-courier-row__button"
+          [href]="entry.trackUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open tracking site
+        </a>
+      </div>
+    </div>
+
+    <div class="fl-callout mt-4">
+      <strong>Tip:</strong> use the number printed on the courier's label or booking receipt. A
+      Frontline POD number will not work on a partner courier's site. If you cannot find your
+      courier, <a routerLink="/contact">contact our team</a> with the booking details.
+    </div>
+  </div>
+</section>

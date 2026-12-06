@@ -84,6 +84,11 @@ legacy `shreetirupaticourier.net` tracking URL. This keeps existing database row
 working without a migration. New rows can also set `Mode: 4` and
 `Track: /api/tracking/shree-tirupati?awb=<AWB>` directly.
 
+Shree Tirupati is also listed on the public
+[Other Courier Tracking page](../src/client/src/app/pages/other-courier-tracking/other-courier-tracking.component.html),
+which links to this resolver with an AWB input. See
+[`skynet-tracking.md`](./skynet-tracking.md) for the next courier integration.
+
 ## Testing
 
 ```bash

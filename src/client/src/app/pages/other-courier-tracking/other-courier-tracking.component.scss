@@ -1,0 +1,135 @@
+:host {
+  display: block;
+}
+
+.other-couriers-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.other-couriers-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 0 1 420px;
+  min-width: min(100%, 280px);
+
+  .form-control {
+    min-width: 0;
+  }
+}
+
+.other-couriers-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  color: var(--fl-muted);
+  font-size: 0.88rem;
+  margin-bottom: 1.25rem;
+}
+
+.other-couriers-help {
+  font-weight: 600;
+}
+
+.other-couriers-loading {
+  display: flex;
+  align-items: center;
+  background: var(--fl-white);
+  border: 1px solid var(--fl-line);
+  border-radius: var(--fl-radius);
+  padding: 2rem;
+}
+
+.other-couriers-empty {
+  background: var(--fl-white);
+  border: 1px solid var(--fl-line);
+  border-radius: var(--fl-radius);
+  padding: 2rem;
+}
+
+.other-courier-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.other-courier-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, auto);
+  gap: 1rem 1.5rem;
+  align-items: center;
+  background: var(--fl-white);
+  border: 1px solid var(--fl-line);
+  border-radius: var(--fl-radius-sm);
+  box-shadow: var(--fl-shadow-xs);
+  padding: 1rem 1.25rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.other-courier-row:hover {
+  border-color: rgba(0, 112, 240, 0.28);
+  box-shadow: var(--fl-shadow-sm);
+}
+
+.other-courier-row__info {
+  min-width: 0;
+}
+
+.other-courier-row__name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--fl-ink);
+}
+
+.other-courier-row__description {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.other-courier-row__badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--fl-blue-050);
+  color: var(--fl-blue-700);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.55rem;
+  text-transform: uppercase;
+}
+
+.other-courier-row__form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.other-courier-row__input {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.other-courier-row__button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 767.98px) {
+  .other-courier-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .other-courier-row__form,
+  .other-courier-row__button {
+    width: 100%;
+  }
+}

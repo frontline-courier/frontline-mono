@@ -20,6 +20,7 @@ import { ContactComponent } from './pages/company/contact/contact.component';
 import { AboutComponent } from './pages/company/about/about.component';
 import { ReachComponent } from './pages/company/reach/reach.component';
 import { TrackComponent } from './pages/track/track.component';
+import { OtherCourierTrackingComponent } from './pages/other-courier-tracking/other-courier-tracking.component';
 import { CommonComponent } from './pages/common/common.component';
 import { HeaderComponent } from './shared/header/header.component';
 import { FooterComponent } from './shared/footer/footer.component';
@@ -46,6 +47,7 @@ import { FooterComponent } from './shared/footer/footer.component';
     AboutComponent,
     ReachComponent,
     TrackComponent,
+    OtherCourierTrackingComponent,
   ],
   imports: [
     BrowserModule,

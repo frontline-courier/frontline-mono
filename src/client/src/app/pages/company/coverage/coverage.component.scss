@@ -1,0 +1,36 @@
+:host {
+  display: block;
+}
+
+.coverage-table-wrap {
+  overflow-x: auto;
+  background: var(--fl-white);
+  border: 1px solid var(--fl-line);
+  border-radius: var(--fl-radius);
+  box-shadow: var(--fl-shadow-xs);
+}
+
+.coverage-table {
+  min-width: 520px;
+
+  thead th {
+    background: var(--fl-blue-050);
+    border-bottom: 1px solid var(--fl-line);
+    color: var(--fl-ink);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  tbody td {
+    border-color: var(--fl-line);
+    color: var(--fl-ink-soft);
+    font-size: 0.92rem;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+}

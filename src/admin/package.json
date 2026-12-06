@@ -6,7 +6,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "tsx --test \"tests/**/*.test.ts\""
+    "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@auth0/nextjs-auth0": "^2.7.0",
