@@ -73,6 +73,23 @@ test('routes SkyNet through its direct AWB tracking page', () => {
   assert.equal(url, 'https://www.skynetww.com/in-en/tracking?awb=S1234567890');
 });
 
+test('routes DTDC through the current public tracking page', () => {
+  const entry = toOtherCourierEntry({
+    CourierId: 1,
+    Courier: 'DTDC Normal',
+    Track: 'https://tracking.dtdc.com/ctbs-tracking/customerInterface.tr?cnNo=<AWB>',
+    Mode: 2,
+  });
+
+  assert.ok(entry);
+  assert.equal(entry?.kind, 'template');
+  assert.equal(entry?.trackUrl, 'https://www.dtdc.com/track-your-shipment/?awb=<AWB>');
+  assert.equal(entry?.requiresAwb, true);
+
+  const url = buildOtherCourierTrackUrl(entry!, ' D123456789 ');
+  assert.equal(url, 'https://www.dtdc.com/track-your-shipment/?awb=D123456789');
+});
+
 test('keeps legacy SKYNET rows that point at Skyex on their configured link', () => {
   const entry = toOtherCourierEntry({
     CourierId: 237,
@@ -152,13 +169,17 @@ test('deduplicates repeated rows and sorts by courier name', () => {
 test('the outage fallback still provides the connected resolvers', () => {
   const entries = getOtherCourierEntries(FALLBACK_COURIERS);
 
-  assert.equal(entries.length, 2);
+  assert.equal(entries.length, 3);
   assert.equal(
     entries.some(entry => entry.kind === 'resolver'),
     true
   );
   assert.equal(
     entries.some(entry => entry.trackUrl === 'https://www.skynetww.com/in-en/tracking?awb=<AWB>'),
+    true
+  );
+  assert.equal(
+    entries.some(entry => entry.trackUrl === 'https://www.dtdc.com/track-your-shipment/?awb=<AWB>'),
     true
   );
 });

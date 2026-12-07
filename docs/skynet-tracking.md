@@ -128,6 +128,7 @@ Follow the existing tracking deployment flow in
 - The Other Courier Tracking page currently excludes configured links that use
   unsupported placeholders (for example `<AWM>`). Those rows need a data fix or
   a dedicated integration before they can be listed.
-- The next unconnected courier after this run is ST Courier, which needs a
-  session-aware resolver because its tracking form is bound to a server-side
-  session.
+- The next unconnected courier after this integration was DTDC, which has since
+  been connected in [`dtdc-tracking.md`](./dtdc-tracking.md). The next remaining
+  unconnected courier by booking volume is `PROFESSIONAL Normal`, followed by
+  `Xpressbees - Normal`.

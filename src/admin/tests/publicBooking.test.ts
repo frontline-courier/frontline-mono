@@ -119,14 +119,43 @@ test('routes Shree Tirupati through the admin resolver even with the legacy link
 
 test('keeps regular courier tracking configuration unchanged', () => {
   const tracking = getPublicCourierTracking({
-    CourierId: 1,
-    Courier: 'DTDC Normal',
-    Track: 'https://tracking.dtdc.com/track/<AWB>',
+    CourierId: 2,
+    Courier: 'FEDEX Express',
+    Track: 'https://www.fedex.com/wtrk/track/?trknbr=<AWB>',
     Mode: 2,
   });
 
-  assert.equal(tracking.courierTrack, 'https://tracking.dtdc.com/track/<AWB>');
+  assert.equal(tracking.courierTrack, 'https://www.fedex.com/wtrk/track/?trknbr=<AWB>');
   assert.equal(tracking.courierMode, 'link');
+});
+
+test('routes DTDC through the current public tracking URL', () => {
+  const tracking = getPublicCourierTracking({
+    CourierId: 1,
+    Courier: 'DTDC Normal',
+    Track: 'https://tracking.dtdc.com/ctbs-tracking/customerInterface.tr?cnNo=<AWB>',
+    Mode: 2,
+  });
+
+  assert.equal(
+    tracking.courierTrack,
+    'https://www.dtdc.com/track-your-shipment/?awb=<AWB>',
+  );
+  assert.equal(tracking.courierMode, 'link');
+});
+
+test('enriches a DTDC booking whose courier document is missing', () => {
+  const publicBooking = toPublicBooking(
+    { ...fullBooking(), courier: 1 },
+    null,
+  ) as Record<string, unknown>;
+
+  assert.equal(publicBooking.courierName, 'DTDC');
+  assert.equal(
+    publicBooking.courierTrack,
+    'https://www.dtdc.com/track-your-shipment/?awb=<AWB>',
+  );
+  assert.equal(publicBooking.courierMode, 'link');
 });
 
 test('enriches a Shree Tirupati booking with a resolver link', () => {

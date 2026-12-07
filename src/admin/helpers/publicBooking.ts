@@ -6,6 +6,11 @@ import {
   isSkyNetCourier,
   SKYNET_TRACKING_URL_TEMPLATE,
 } from '../../shared/skyNetTracking';
+import {
+  DTDC_COURIER_NAME,
+  DTDC_TRACKING_URL_TEMPLATE,
+  isDtdcCourier,
+} from '../../shared/dtdcTracking';
 
 /**
  * Fields that are safe to expose through the unauthenticated public tracking
@@ -64,6 +69,13 @@ export function getPublicCourierTracking(
     };
   }
 
+  if (isDtdcCourier(courier)) {
+    return {
+      courierTrack: DTDC_TRACKING_URL_TEMPLATE,
+      courierMode: 'link',
+    };
+  }
+
   return {
     courierTrack: courier?.Track ?? '',
     courierMode: getCourierModeDisplay(courier?.Mode),
@@ -91,10 +103,16 @@ export function toPublicBooking(
     }
   }
 
-  if (courier) {
-    const tracking = getPublicCourierTracking(courier);
+  const trackingCourier =
+    courier ??
+    (isDtdcCourier({ CourierId: doc.courier })
+      ? { CourierId: doc.courier, Courier: DTDC_COURIER_NAME }
+      : null);
 
-    result.courierName = courier.Courier ?? '';
+  if (trackingCourier) {
+    const tracking = getPublicCourierTracking(trackingCourier);
+
+    result.courierName = trackingCourier.Courier ?? '';
     result.courierTrack = tracking.courierTrack;
     result.courierMode = tracking.courierMode;
   }
