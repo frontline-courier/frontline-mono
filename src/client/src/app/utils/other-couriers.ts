@@ -1,4 +1,5 @@
 import { isSkyNetCourier, SKYNET_TRACKING_URL_TEMPLATE } from '../../../../shared/skyNetTracking';
+import { isDtdcCourier, DTDC_TRACKING_URL_TEMPLATE } from '../../../../shared/dtdcTracking';
 
 export type CourierDocument = {
   CourierId?: number | string | null;
@@ -53,6 +54,12 @@ export const FALLBACK_COURIERS: CourierDocument[] = [
     CourierId: 'skynet',
     Courier: 'SkyNet Worldwide Express',
     Track: 'https://www.skynetww.com/',
+    Mode: 2,
+  },
+  {
+    CourierId: 'dtdc',
+    Courier: 'DTDC',
+    Track: DTDC_TRACKING_URL_TEMPLATE,
     Mode: 2,
   },
 ];
@@ -163,6 +170,9 @@ export function toOtherCourierEntry(
     kind = 'resolver';
   } else if (isSkyNetCourier(courier)) {
     trackUrl = SKYNET_TRACKING_URL_TEMPLATE;
+    kind = 'template';
+  } else if (isDtdcCourier(courier)) {
+    trackUrl = DTDC_TRACKING_URL_TEMPLATE;
     kind = 'template';
   }
 
