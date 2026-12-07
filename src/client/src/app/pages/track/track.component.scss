@@ -13,6 +13,21 @@
   }
 }
 
+// ── Other courier tracking link ────────────────────────────────────────────
+.track-other-couriers {
+  background: var(--fl-blue-050);
+  border: 1px solid rgba(0, 112, 240, 0.18);
+  border-radius: var(--fl-radius-sm);
+  color: var(--fl-ink-soft);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+
+  a {
+    font-weight: 700;
+  }
+}
+
 // ── Loading State ───────────────────────────────────────────────────────────
 .track-loading-card {
   display: flex;

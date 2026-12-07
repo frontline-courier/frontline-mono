@@ -15,6 +15,7 @@ import { AboutComponent } from './pages/company/about/about.component';
 import { ContactComponent } from './pages/company/contact/contact.component';
 import { ReachComponent } from './pages/company/reach/reach.component';
 import { TrackComponent } from './pages/track/track.component';
+import { OtherCourierTrackingComponent } from './pages/other-courier-tracking/other-courier-tracking.component';
 import { TermsComponent } from './pages/company/terms/terms.component';
 import { PricingComponent } from './pages/pricing/pricing.component';
 import { FaqComponent } from './pages/support/faq/faq.component';
@@ -208,6 +209,15 @@ const routes: Routes = [
       title: 'Track Shipment',
       description:
         'Track your Frontline Courier shipment in real time using your POD, AWB or reference number.',
+    },
+  },
+  {
+    path: 'other-courier-tracking',
+    component: OtherCourierTrackingComponent,
+    data: {
+      title: 'Other Courier Tracking',
+      description:
+        'Track shipments booked with DHL, FedEx, UPS, Blue Dart, DTDC, Aramex, SkyNet and other partner couriers from one page.',
     },
   },
   {

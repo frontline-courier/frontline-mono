@@ -9,6 +9,12 @@
       </p>
     </div>
 
+    <div class="track-other-couriers">
+      Booked with another courier?
+      <a routerLink="/other-courier-tracking">Use Other Courier Tracking</a>
+      to open the courier's own tracking page.
+    </div>
+
     <!-- Loading State -->
     <div class="row" *ngIf="loader">
       <div class="col-12">
@@ -197,10 +203,7 @@
                 </div>
 
                 <!-- Courier website link: only for modes that keep the internal timeline -->
-                <div
-                  class="track-detail-row"
-                  *ngIf="getTrackUrl() && !isExternalTracking()"
-                >
+                <div class="track-detail-row" *ngIf="getTrackUrl() && !isExternalTracking()">
                   <dt>Courier Website</dt>
                   <dd>
                     <a [href]="getTrackUrl()" target="_blank" class="track-external-link">

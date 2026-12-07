@@ -150,8 +150,10 @@ non-commercial, sample, gift, personal or returnable item).
 
 Track a shipment at https://frontlinecourier.com/track using either a POD/AWB number or a reference
 number. The tracking page shows current status, shipment details and status history. Some partner
-shipments provide an external tracking link on the courier's website. If no update appears for more
-than 24 hours, contact Frontline Courier with the AWB number.
+shipments provide an external tracking link on the courier's website. Bookings made with a non-Frontline
+courier can also be tracked from https://frontlinecourier.com/other-courier-tracking, which lists the
+connected partner couriers and their tracking entry points. If no update appears for more than 24
+hours, contact Frontline Courier with the AWB number.
 
 ## Insurance and claims
 

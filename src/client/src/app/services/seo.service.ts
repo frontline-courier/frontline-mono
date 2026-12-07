@@ -28,6 +28,7 @@ const SEGMENT_LABELS: Record<string, string> = {
   'pickup-request': 'Pickup Request',
   'get-quote': 'Get a Quote',
   track: 'Track Shipment',
+  'other-courier-tracking': 'Other Courier Tracking',
   contact: 'Contact Us',
   about: 'About Us',
   reach: 'Reach Us',

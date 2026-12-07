@@ -143,3 +143,48 @@ test('enriches a Shree Tirupati booking with a resolver link', () => {
   assert.equal(publicBooking.courierTrack, '/api/tracking/shree-tirupati?awb=<AWB>');
   assert.equal(publicBooking.courierMode, 'resolver');
 });
+
+test('routes SkyNet through the direct tracking URL template', () => {
+  const tracking = getPublicCourierTracking({
+    CourierId: 111,
+    Courier: 'SkyNet Normal',
+    Track: 'http://skynetindia.com/',
+    Mode: null,
+  });
+
+  assert.equal(
+    tracking.courierTrack,
+    'https://www.skynetww.com/in-en/tracking?awb=<AWB>',
+  );
+  assert.equal(tracking.courierMode, 'link');
+});
+
+test('enriches a SkyNet booking with the link-mode tracking template', () => {
+  const publicBooking = toPublicBooking(
+    { ...fullBooking(), courier: 111 },
+    {
+      CourierId: 111,
+      Courier: 'SkyNet Normal',
+      Track: 'http://skynetindia.com/',
+      Mode: null,
+    },
+  ) as Record<string, unknown>;
+
+  assert.equal(
+    publicBooking.courierTrack,
+    'https://www.skynetww.com/in-en/tracking?awb=<AWB>',
+  );
+  assert.equal(publicBooking.courierMode, 'link');
+});
+
+test('leaves legacy SKYNET rows that point at Skyex unchanged', () => {
+  const tracking = getPublicCourierTracking({
+    CourierId: 237,
+    Courier: 'SKYNET Normal saver',
+    Track: 'https://www.skyexpressinternational.com/Home/Tracking',
+    Mode: 0,
+  });
+
+  assert.equal(tracking.courierTrack, 'https://www.skyexpressinternational.com/Home/Tracking');
+  assert.equal(tracking.courierMode, 'internal');
+});

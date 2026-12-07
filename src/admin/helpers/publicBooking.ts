@@ -2,6 +2,10 @@ import {
   isShreeTirupatiCourier,
   SHREE_TIRUPATI_RESOLVER_PATH,
 } from './shreeTirupatiTracking';
+import {
+  isSkyNetCourier,
+  SKYNET_TRACKING_URL_TEMPLATE,
+} from '../../shared/skyNetTracking';
 
 /**
  * Fields that are safe to expose through the unauthenticated public tracking
@@ -50,6 +54,13 @@ export function getPublicCourierTracking(
     return {
       courierTrack: SHREE_TIRUPATI_RESOLVER_PATH,
       courierMode: 'resolver',
+    };
+  }
+
+  if (isSkyNetCourier(courier)) {
+    return {
+      courierTrack: SKYNET_TRACKING_URL_TEMPLATE,
+      courierMode: 'link',
     };
   }
 
